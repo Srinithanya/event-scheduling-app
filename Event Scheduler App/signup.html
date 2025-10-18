@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — PulseEvents</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6c63ff;
+      --accent: #ff5f9e;
+      --bg: linear-gradient(135deg,#e0e7ff,#fdf2f8);
+      --text-dark: #1f2937;
+      --text-light: #6b7280;
+      --shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    * {margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+    body {background:var(--bg);min-height:100vh;display:flex;justify-content:center;align-items:center;position:relative;}
+
+    /* Floating blobs */
+    .blob {position:absolute;border-radius:50%;filter:blur(90px);opacity:0.6;animation:float 15s ease-in-out infinite;z-index:-1;}
+    .blob1 {background:#a78bfa;width:300px;height:300px;top:-50px;left:-80px;animation-delay:0s;}
+    .blob2 {background:#f472b6;width:250px;height:250px;bottom:50px;right:-60px;animation-delay:5s;}
+    @keyframes float {0%,100%{transform:translateY(0px) scale(1);}50%{transform:translateY(40px) scale(1.1);}}
+
+    .card {background:white;border-radius:20px;padding:2rem;box-shadow:var(--shadow);width:100%;max-width:400px;text-align:center;}
+
+    h2 {color:var(--primary);margin-bottom:1.5rem;}
+    label {display:block;font-weight:500;margin-bottom:0.5rem;text-align:left;}
+    input {width:100%;padding:0.8rem 1rem;margin-bottom:1rem;border-radius:50px;border:1px solid #ddd;outline:none;font-size:1rem;}
+    .btn {width:100%;padding:0.8rem 1.6rem;border:none;border-radius:50px;background:linear-gradient(90deg,var(--primary),var(--accent));color:white;font-weight:600;cursor:pointer;transition:all 0.3s ease;}
+    .btn:hover {transform:scale(1.05);box-shadow:0 8px 25px rgba(108,99,255,0.4);}
+    .link {margin-top:1rem;font-size:0.9rem;color:var(--text-dark);}
+    .link a {color:var(--primary);text-decoration:none;}
+    .link a:hover {text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <div class="card">
+    <h2>Create Account</h2>
+    <form id="signupForm">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Enter username" required>
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter email" required>
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password" required>
+      <label>Confirm Password</label>
+      <input type="password" id="confirm" placeholder="Re-enter password" required>
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+    <p class="link">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", e=>{
+      e.preventDefault();
+      const username=document.getElementById("username").value.trim();
+      const email=document.getElementById("email").value.trim();
+      const password=document.getElementById("password").value;
+      const confirm=document.getElementById("confirm").value;
+
+      if(password!==confirm){alert("Passwords do not match!"); return;}
+      if(password.length<4){alert("Password must be at least 4 characters!"); return;}
+
+      const user={username,email,password};
+      localStorage.setItem("user",JSON.stringify(user));
+      alert("Sign-up successful! Please login now.");
+      window.location.href="login.html";
+    });
+  </script>
+</body>
+</html>

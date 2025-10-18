@@ -1,0 +1,15 @@
+[
+  {
+    "id":"sample1",
+    "title":"Campus Tech Meetup",
+    "host":"Coding Club",
+    "type":"meetup",
+    "datetime":"2025-11-01T18:00:00.000Z",
+    "duration":2,
+    "city":"Karur",
+    "capacity":80,
+    "image":"",
+    "description":"An evening of tech talks and networking.",
+    "registrations":[]
+  }
+]
